@@ -5,6 +5,7 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { ProgressProvider } from "@/components/ProgressContext";
 import { ProgressRail } from "@/components/ProgressRail";
 import { Hero } from "@/components/sections/Hero";
+import { Coda } from "@/components/sections/Coda";
 
 type PlaceholderDef = {
   id: string;
@@ -20,7 +21,6 @@ const PLACEHOLDERS: PlaceholderDef[] = [
   { id: "s05", eyebrow: "05 · The Precedents", tone: "paper" },
   { id: "s06", eyebrow: "06 · The Metaphor Family", tone: "paper" },
   { id: "s07", eyebrow: "07 · The Destination", tone: "paper-dim" },
-  { id: "s08", eyebrow: "08 · Coda", tone: "night" },
   { id: "s09", eyebrow: "09 · References", tone: "paper" },
 ];
 
@@ -43,7 +43,13 @@ export default function Home() {
       <ProgressRail items={RAIL_ITEMS} />
       <main>
         <Hero />
-        {PLACEHOLDERS.map(({ id, eyebrow, tone }) => (
+        {PLACEHOLDERS.slice(0, 7).map(({ id, eyebrow, tone }) => (
+          <Section key={id} id={id} tone={tone}>
+            <Eyebrow tone={tone === "night" ? "paper" : "ink"}>{eyebrow}</Eyebrow>
+          </Section>
+        ))}
+        <Coda />
+        {PLACEHOLDERS.slice(7).map(({ id, eyebrow, tone }) => (
           <Section key={id} id={id} tone={tone}>
             <Eyebrow tone={tone === "night" ? "paper" : "ink"}>{eyebrow}</Eyebrow>
           </Section>
