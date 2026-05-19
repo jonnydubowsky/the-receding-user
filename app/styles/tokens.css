@@ -1,0 +1,51 @@
+/* Design tokens — verbatim from Receding_User_Site_Handoff.md §4.2.
+   Font stacks substituted: GT Sectra is paywalled; the layout self-hosts
+   EB Garamond (serif) and Inter (sans) via next/font/google, and exposes
+   them on --font-serif / --font-sans variables from app/layout.tsx. */
+:root {
+  /* Surfaces */
+  --color-paper: #F4F1EC;          /* warm off-white; primary background */
+  --color-ink: #0F1419;            /* near-black; primary text */
+  --color-rule: #1F1F23;           /* dark hairlines on light bg */
+  --color-faint: #D8D2C7;          /* warm rule on light bg */
+  --color-muted: #6B6B6B;          /* secondary text */
+  --color-muted-on-dark: #9CA3AF;
+  --color-paper-dim: #ECE7DE;      /* slight depression / card bg */
+
+  /* Signal */
+  --color-signal: #C9302C;         /* red — used SPARINGLY for emphasis */
+  --color-signal-dim: #8A2723;     /* hover / pressed */
+
+  /* Dark sections (hero, cockpit) */
+  --color-night: #0A0D12;          /* deeper than ink — for full-bleed dark */
+  --color-night-rule: #1F252E;
+
+  /* Typography */
+  --font-serif: "EB Garamond", "GT Sectra", "Tiempos Text", Georgia, serif;
+  --font-sans: "Inter", "Söhne", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Berkeley Mono", ui-monospace, monospace;
+
+  /* Type scale (modular, 1.25 ratio anchored at 16px) */
+  --text-xs: 0.75rem;     /* 12 — eyebrows, captions */
+  --text-sm: 0.875rem;    /* 14 — small ui */
+  --text-base: 1rem;      /* 16 — body */
+  --text-lg: 1.25rem;     /* 20 — pull text */
+  --text-xl: 1.5rem;      /* 24 */
+  --text-2xl: 2rem;       /* 32 — section subtitles */
+  --text-3xl: 2.75rem;    /* 44 — section titles */
+  --text-4xl: 4rem;       /* 64 — hero secondary */
+  --text-5xl: 6rem;       /* 96 — hero primary */
+
+  /* Spacing — vertical rhythm */
+  --space-section: clamp(6rem, 12vw, 12rem);  /* between sections */
+  --space-block: clamp(2rem, 4vw, 4rem);      /* between blocks within a section */
+  --gutter: clamp(1.25rem, 4vw, 3rem);        /* horizontal page padding */
+
+  /* Motion */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --duration-fast: 200ms;
+  --duration-base: 400ms;
+  --duration-slow: 800ms;
+  --duration-deliberate: 1400ms;  /* for hero / payoff moments */
+}

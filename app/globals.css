@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@theme {
+  /* Surface palette — exposed to Tailwind utilities (bg-paper, text-ink, etc.) */
+  --color-paper: #F4F1EC;
+  --color-ink: #0F1419;
+  --color-rule: #1F1F23;
+  --color-faint: #D8D2C7;
+  --color-muted: #6B6B6B;
+  --color-muted-on-dark: #9CA3AF;
+  --color-paper-dim: #ECE7DE;
+  --color-signal: #C9302C;
+  --color-signal-dim: #8A2723;
+  --color-night: #0A0D12;
+  --color-night-rule: #1F252E;
+
+  /* Type families bound to the next/font CSS variables set on <html>. */
+  --font-serif: var(--font-serif-stack);
+  --font-sans: var(--font-sans-stack);
+  --font-mono: var(--font-mono-stack);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
