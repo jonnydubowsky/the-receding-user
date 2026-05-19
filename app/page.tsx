@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { ProgressProvider } from "@/components/ProgressContext";
 import { ProgressRail } from "@/components/ProgressRail";
 import { Hero } from "@/components/sections/Hero";
@@ -9,9 +10,17 @@ import { ThreeShifts } from "@/components/sections/ThreeShifts";
 import { Pattern } from "@/components/sections/Pattern";
 import { Precedents } from "@/components/sections/Precedents";
 import { MetaphorFamily } from "@/components/sections/MetaphorFamily";
-import { Cockpit } from "@/components/sections/Cockpit";
 import { Coda } from "@/components/sections/Coda";
 import { References } from "@/components/sections/References";
+
+// §07's cockpit demo is the heaviest interior block (StateRegion, TimelineRegion,
+// DeviationsRegion, InterveneButtons, LiveLog). Split it into its own chunk so
+// the initial / payload doesn't carry it. ssr: true keeps the demo present in
+// the static export so the page is fully readable without JS.
+const Cockpit = dynamic(
+  () => import("@/components/sections/Cockpit").then((m) => ({ default: m.Cockpit })),
+  { ssr: true },
+);
 
 const RAIL_ITEMS = [
   { id: "s00", label: "00" },
