@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import path from "node:path";
 
 const nextConfig: NextConfig = {
   // Static export — produces ./out for Cloudflare Pages.
@@ -9,6 +10,8 @@ const nextConfig: NextConfig = {
   },
   trailingSlash: true,
   devIndicators: false,
+  // Pin the workspace root so Next stops walking up to a parent lockfile.
+  outputFileTracingRoot: path.join(__dirname),
 };
 
 export default nextConfig;

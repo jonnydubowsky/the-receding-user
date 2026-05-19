@@ -26,10 +26,29 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
+// Site-wide metadata. metadataBase points at the pages.dev URL until a
+// custom domain is registered, at which point this is the only line that
+// needs changing for OG/Twitter previews to resolve against absolute URLs.
 export const metadata: Metadata = {
-  title: "The Receding User — Shur Creative Partners",
+  metadataBase: new URL("https://the-receding-user.pages.dev"),
+  title: "The Receding User",
   description:
-    "An interactive web essay on what happens when AI agents act while we are not watching.",
+    "A long-form essay on what happens when AI agents act while we're not watching.",
+  authors: [{ name: "Jonny Dubowsky" }],
+  openGraph: {
+    type: "article",
+    title: "The Receding User",
+    description:
+      "A long-form essay on what happens when AI agents act while we're not watching.",
+    url: "https://the-receding-user.pages.dev",
+    siteName: "The Receding User",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Receding User",
+    description:
+      "A long-form essay on what happens when AI agents act while we're not watching.",
+  },
 };
 
 export default function RootLayout({

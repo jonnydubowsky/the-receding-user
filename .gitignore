@@ -46,3 +46,7 @@ next-env.d.ts
 
 # Letta local config (not source of truth)
 .letta/
+
+# Local screenshot scratch
+.tmp/
+scripts-shots.mjs
