@@ -5,6 +5,7 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { ProgressProvider } from "@/components/ProgressContext";
 import { ProgressRail } from "@/components/ProgressRail";
 import { Hero } from "@/components/sections/Hero";
+import { ThreeShifts } from "@/components/sections/ThreeShifts";
 import { Coda } from "@/components/sections/Coda";
 import { References } from "@/components/sections/References";
 
@@ -17,7 +18,6 @@ type PlaceholderDef = {
 const PLACEHOLDERS: PlaceholderDef[] = [
   { id: "s01", eyebrow: "01 · The Arc", tone: "paper" },
   { id: "s02", eyebrow: "02 · The Break", tone: "night" },
-  { id: "s03", eyebrow: "03 · What Actually Changed", tone: "paper" },
   { id: "s04", eyebrow: "04 · The Pattern", tone: "paper" },
   { id: "s05", eyebrow: "05 · The Precedents", tone: "paper" },
   { id: "s06", eyebrow: "06 · The Metaphor Family", tone: "paper" },
@@ -37,17 +37,27 @@ const RAIL_ITEMS = [
   { id: "references", label: "09" },
 ];
 
+function Placeholder({ id, eyebrow, tone }: PlaceholderDef) {
+  return (
+    <Section id={id} tone={tone}>
+      <Eyebrow tone={tone === "night" ? "paper" : "ink"}>{eyebrow}</Eyebrow>
+    </Section>
+  );
+}
+
 export default function Home() {
   return (
     <ProgressProvider>
       <ProgressRail items={RAIL_ITEMS} />
       <main>
         <Hero />
-        {PLACEHOLDERS.map(({ id, eyebrow, tone }) => (
-          <Section key={id} id={id} tone={tone}>
-            <Eyebrow tone={tone === "night" ? "paper" : "ink"}>{eyebrow}</Eyebrow>
-          </Section>
-        ))}
+        <Placeholder {...PLACEHOLDERS[0]} />
+        <Placeholder {...PLACEHOLDERS[1]} />
+        <ThreeShifts />
+        <Placeholder {...PLACEHOLDERS[2]} />
+        <Placeholder {...PLACEHOLDERS[3]} />
+        <Placeholder {...PLACEHOLDERS[4]} />
+        <Placeholder {...PLACEHOLDERS[5]} />
         <Coda />
         <References />
       </main>
