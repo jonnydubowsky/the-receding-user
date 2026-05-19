@@ -270,10 +270,13 @@ function TimelineSVG({ tickRefs, barRef, staticEnd }: TimelineSVGProps) {
 }
 
 const wrapperStyle: React.CSSProperties = {
-  // Bleed wider than the 720px reading column. Caps near 1100px.
-  width: "min(1100px, 96vw)",
-  marginLeft: "calc((100% - min(1100px, 96vw)) / 2)",
-  marginRight: "calc((100% - min(1100px, 96vw)) / 2)",
+  // Bleed wider than the 720px reading column on roomy screens. The
+  // max(0px, …) on the bleed margins keeps the wrapper from spilling past
+  // the section gutter on narrow viewports.
+  width: "min(1100px, 100%)",
+  maxWidth: "100%",
+  marginLeft: "max(0px, calc((100% - min(1100px, 96vw)) / 2))",
+  marginRight: "max(0px, calc((100% - min(1100px, 96vw)) / 2))",
 };
 
 const pinnedStageStyle: React.CSSProperties = {

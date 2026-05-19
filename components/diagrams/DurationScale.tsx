@@ -48,9 +48,10 @@ export function DurationScale() {
       ref={ref}
       style={{
         // Bleed wider than 720px reading column when room is available.
-        width: "min(960px, 94vw)",
-        marginLeft: "calc((100% - min(960px, 94vw)) / 2)",
-        marginRight: "calc((100% - min(960px, 94vw)) / 2)",
+        // Hold to parent width on narrow screens so the bars sit inside the
+        // section gutter.
+        width: "min(960px, 100%)",
+        maxWidth: "100%",
         margin: "var(--space-block) auto",
         paddingTop: "1rem",
       }}
@@ -169,15 +170,20 @@ function BarColumn({ bar, index, show, reduce }: BarColumnProps) {
             }
             style={{
               position: "absolute",
-              top: -22,
-              left: "50%",
-              transform: "translateX(-50%)",
+              top: -28,
+              left: 0,
+              right: 0,
               fontFamily: "var(--font-mono)",
               fontSize: 10,
               letterSpacing: "0.18em",
               textTransform: "uppercase",
               color: "var(--color-signal)",
-              whiteSpace: "nowrap",
+              // Bound to the column's own width. On narrow screens the
+              // caption wraps onto two lines rather than bleed past the
+              // bar; on wider columns it sits on a single line.
+              whiteSpace: "normal",
+              textAlign: "center",
+              lineHeight: 1.15,
             }}
           >
             {bar.topTag}

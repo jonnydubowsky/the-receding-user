@@ -128,9 +128,11 @@ function Header({ elapsed }: HeaderProps) {
 }
 
 const wrapperStyle: React.CSSProperties = {
-  // Bleed wider than the 720px reading column for the demo. Capped at the
-  // §4.4 1100px limit but typically narrower on mobile.
-  width: "min(1080px, 96vw)",
+  // Bleed wider than the 720px reading column on roomy screens; on narrow
+  // viewports hold to 100% of the parent so the section gutter applies and
+  // the card never crosses the page edge.
+  width: "min(1080px, 100%)",
+  maxWidth: "100%",
   margin: "var(--space-block) auto",
 };
 
