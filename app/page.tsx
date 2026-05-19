@@ -1,7 +1,5 @@
 "use client";
 
-import { Section } from "@/components/Section";
-import { Eyebrow } from "@/components/Eyebrow";
 import { ProgressProvider } from "@/components/ProgressContext";
 import { ProgressRail } from "@/components/ProgressRail";
 import { Hero } from "@/components/sections/Hero";
@@ -11,6 +9,7 @@ import { ThreeShifts } from "@/components/sections/ThreeShifts";
 import { Pattern } from "@/components/sections/Pattern";
 import { Precedents } from "@/components/sections/Precedents";
 import { MetaphorFamily } from "@/components/sections/MetaphorFamily";
+import { Cockpit } from "@/components/sections/Cockpit";
 import { Coda } from "@/components/sections/Coda";
 import { References } from "@/components/sections/References";
 
@@ -39,9 +38,7 @@ export default function Home() {
         <Pattern />
         <Precedents />
         <MetaphorFamily />
-        <Section id="s07" tone="paper-dim">
-          <Eyebrow>07 &middot; The Destination</Eyebrow>
-        </Section>
+        <Cockpit />
         <Coda />
         <References />
       </main>
