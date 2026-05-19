@@ -119,7 +119,7 @@ export function MetaphorFamily() {
       </div>
 
       <Pullquote>
-        Agentic systems are a moving-feedback problem. That is the cockpit
+        Agentic systems are a moving-feedback problem. That&apos;s the cockpit
         family.
       </Pullquote>
     </Section>
