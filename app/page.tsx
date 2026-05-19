@@ -6,6 +6,7 @@ import { ProgressProvider } from "@/components/ProgressContext";
 import { ProgressRail } from "@/components/ProgressRail";
 import { Hero } from "@/components/sections/Hero";
 import { ThreeShifts } from "@/components/sections/ThreeShifts";
+import { Precedents } from "@/components/sections/Precedents";
 import { Coda } from "@/components/sections/Coda";
 import { References } from "@/components/sections/References";
 
@@ -19,7 +20,6 @@ const PLACEHOLDERS: PlaceholderDef[] = [
   { id: "s01", eyebrow: "01 · The Arc", tone: "paper" },
   { id: "s02", eyebrow: "02 · The Break", tone: "night" },
   { id: "s04", eyebrow: "04 · The Pattern", tone: "paper" },
-  { id: "s05", eyebrow: "05 · The Precedents", tone: "paper" },
   { id: "s06", eyebrow: "06 · The Metaphor Family", tone: "paper" },
   { id: "s07", eyebrow: "07 · The Destination", tone: "paper-dim" },
 ];
@@ -55,9 +55,9 @@ export default function Home() {
         <Placeholder {...PLACEHOLDERS[1]} />
         <ThreeShifts />
         <Placeholder {...PLACEHOLDERS[2]} />
+        <Precedents />
         <Placeholder {...PLACEHOLDERS[3]} />
         <Placeholder {...PLACEHOLDERS[4]} />
-        <Placeholder {...PLACEHOLDERS[5]} />
         <Coda />
         <References />
       </main>
