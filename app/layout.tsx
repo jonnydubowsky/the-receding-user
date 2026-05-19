@@ -7,11 +7,19 @@ import "./globals.css";
 // Weights trimmed to what the page actually consumes (400 body, 500 hero +
 // titles, 600 callouts) and italic restricted to the two weights that use
 // it. Each weight/style pair is its own woff2; trimming the set cuts the
-// font payload roughly in half and clears the LCP budget on mobile.
+// font payload roughly in half.
+//
+// display: "optional" — if EB Garamond hasn't arrived within ~100ms the
+// browser keeps the metric-adjusted Georgia fallback and never swaps. The
+// LCP element is the hero h1 and the deck blurb, both serif; under "swap"
+// the late font arrival pushed mobile LCP past 3s. With "optional", first
+// paint and LCP land on the fallback (visually near-identical thanks to
+// adjustFontFallback) and the Garamond load happens out of band for
+// subsequent navigations once it's cached.
 const ebGaramond = EB_Garamond({
   variable: "--font-serif-stack",
   subsets: ["latin"],
-  display: "swap",
+  display: "optional",
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
 });
