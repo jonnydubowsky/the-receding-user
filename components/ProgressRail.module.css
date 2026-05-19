@@ -18,23 +18,48 @@
 }
 
 .tick {
+  /* The visible tick is the 7px bar — but the anchor itself extends as a
+     larger transparent hit area so keyboard focus and pointer hits land
+     consistently. The ::before pseudo carries the actual painted bar. */
   position: absolute;
-  right: -3px;
+  right: -14px;
+  width: 24px;
+  height: 18px;
+  margin-top: -9px;
+  background: transparent;
+  border: none;
+  outline: none;
+  display: block;
+  pointer-events: auto;
+}
+
+.tick::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 11px;
   width: 7px;
   height: 1px;
+  margin-top: -0.5px;
   background: var(--color-muted);
   opacity: 0.5;
   transition:
     width var(--duration-base) var(--ease-out-quart),
     background var(--duration-base) ease,
     opacity var(--duration-base) ease;
-  pointer-events: auto;
 }
 
-.tickActive {
+.tickActive::before {
   width: 9px;
   background: var(--color-ink);
   opacity: 1;
+}
+
+.tick:focus-visible {
+  /* Honest focus ring on the larger hit area — visible but unobtrusive. */
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 .labels {
@@ -67,7 +92,10 @@
 
 @media (max-width: 768px) {
   .rail {
-    right: 6px;
+    /* Push the rail far enough left that the larger tick hit area never
+       extends past the right viewport edge. 14px right + 17px tick reach
+       = 31px from the edge total, well inside. */
+    right: 17px;
     gap: 0;
   }
   .hairline {
@@ -75,5 +103,14 @@
   }
   .labels {
     display: none;
+  }
+  .tick {
+    /* Smaller hit area on mobile — still a comfortable thumb target but
+       narrow enough that the rail stays clear of the viewport edge. */
+    width: 14px;
+    right: -7px;
+  }
+  .tick::before {
+    right: 4px;
   }
 }

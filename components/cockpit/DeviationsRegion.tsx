@@ -12,7 +12,9 @@ export function DeviationsRegion() {
         <span
           style={{
             ...regionBodyStyle,
-            color: "var(--color-signal)",
+            // signal at 13px on paper-dim only clears 4.32:1 — drop to
+            // signal-dim (7.12:1) so the deviation row stays AA.
+            color: "var(--color-signal-dim)",
           }}
         >
           Expected scope &ne; actual

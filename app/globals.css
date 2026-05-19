@@ -7,7 +7,7 @@
   --color-ink: #0F1419;
   --color-rule: #1F1F23;
   --color-faint: #D8D2C7;
-  --color-muted: #6B6B6B;
+  --color-muted: #5C5C5C;
   --color-muted-on-dark: #9CA3AF;
   --color-paper-dim: #ECE7DE;
   --color-signal: #C9302C;
@@ -40,6 +40,16 @@ body {
 ::selection {
   background: var(--color-ink);
   color: var(--color-paper);
+}
+
+/* Visible focus ring for every interactive element. Inline citation links
+   set their own underline; this adds a 2px ring around the box so a
+   keyboard user always knows where they are. */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

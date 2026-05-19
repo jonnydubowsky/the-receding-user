@@ -8,7 +8,7 @@
   --color-ink: #0F1419;            /* near-black; primary text */
   --color-rule: #1F1F23;           /* dark hairlines on light bg */
   --color-faint: #D8D2C7;          /* warm rule on light bg */
-  --color-muted: #6B6B6B;          /* secondary text */
+  --color-muted: #5C5C5C;          /* secondary text — darkened from #6B6B6B to clear AA on paper-dim */
   --color-muted-on-dark: #9CA3AF;
   --color-paper-dim: #ECE7DE;      /* slight depression / card bg */
 
