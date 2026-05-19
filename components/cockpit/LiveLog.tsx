@@ -56,7 +56,10 @@ export function LiveLog({ active }: LiveLogProps) {
   return (
     <div>
       <RegionLabel>Live</RegionLabel>
-      <ol
+      {/* role="log" + aria-live="polite" announces new lines on arrival.
+          A plain div container keeps the log role from stripping list
+          semantics off an <ol>. */}
+      <div
         role="log"
         aria-live="polite"
         aria-label="Live agent action log"
@@ -64,12 +67,12 @@ export function LiveLog({ active }: LiveLogProps) {
       >
         {lines.map((line, i) => {
           // Older lines fade toward muted as they approach the bottom of the
-          // stack. On paper, that's an opacity ramp from ink (top) down — so
-          // the most recent line reads at full ink and the oldest is muted.
+          // stack. The shallowest opacity stays high enough that the dimmest
+          // line still clears AA against the paper-dim card behind it.
           const t = i / MAX_LINES;
-          const opacity = 1 - t * 0.65;
+          const opacity = 1 - t * 0.45;
           return (
-            <li
+            <div
               key={`${line}-${i}-${cursorRef.current}`}
               style={{
                 ...lineStyle,
@@ -78,10 +81,10 @@ export function LiveLog({ active }: LiveLogProps) {
             >
               <span style={chevronStyle}>&gt;</span>
               <span style={textStyle}>{line}</span>
-            </li>
+            </div>
           );
         })}
-      </ol>
+      </div>
     </div>
   );
 }
