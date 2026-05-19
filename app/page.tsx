@@ -6,23 +6,13 @@ import { ProgressProvider } from "@/components/ProgressContext";
 import { ProgressRail } from "@/components/ProgressRail";
 import { Hero } from "@/components/sections/Hero";
 import { Arc } from "@/components/sections/Arc";
+import { Break } from "@/components/sections/Break";
 import { ThreeShifts } from "@/components/sections/ThreeShifts";
 import { Pattern } from "@/components/sections/Pattern";
 import { Precedents } from "@/components/sections/Precedents";
 import { MetaphorFamily } from "@/components/sections/MetaphorFamily";
 import { Coda } from "@/components/sections/Coda";
 import { References } from "@/components/sections/References";
-
-type PlaceholderDef = {
-  id: string;
-  eyebrow: string;
-  tone: "paper" | "paper-dim" | "night";
-};
-
-const PLACEHOLDERS: PlaceholderDef[] = [
-  { id: "s02", eyebrow: "02 · The Break", tone: "night" },
-  { id: "s07", eyebrow: "07 · The Destination", tone: "paper-dim" },
-];
 
 const RAIL_ITEMS = [
   { id: "s00", label: "00" },
@@ -37,14 +27,6 @@ const RAIL_ITEMS = [
   { id: "references", label: "09" },
 ];
 
-function Placeholder({ id, eyebrow, tone }: PlaceholderDef) {
-  return (
-    <Section id={id} tone={tone}>
-      <Eyebrow tone={tone === "night" ? "paper" : "ink"}>{eyebrow}</Eyebrow>
-    </Section>
-  );
-}
-
 export default function Home() {
   return (
     <ProgressProvider>
@@ -52,12 +34,14 @@ export default function Home() {
       <main>
         <Hero />
         <Arc />
-        <Placeholder {...PLACEHOLDERS[0]} />
+        <Break />
         <ThreeShifts />
         <Pattern />
         <Precedents />
         <MetaphorFamily />
-        <Placeholder {...PLACEHOLDERS[1]} />
+        <Section id="s07" tone="paper-dim">
+          <Eyebrow>07 &middot; The Destination</Eyebrow>
+        </Section>
         <Coda />
         <References />
       </main>
