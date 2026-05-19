@@ -183,7 +183,7 @@ export function Coda() {
               "https://twitter.com/intent/tweet?text=" +
               encodeURIComponent("The Receding User — ") +
               "&url=" +
-              encodeURIComponent("https://recedinguser.com")
+              encodeURIComponent("https://the-receding-user.pages.dev")
             }
           >
             Share this essay
