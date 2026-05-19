@@ -117,14 +117,14 @@ function RotatingAxis({
         transformBox: "view-box",
       }}
     >
-      {/* Axis line */}
+      {/* Axis line — 1px ink stroke for the engineering-drawing read. */}
       <line
         x1={ORIGIN_X}
         y1={ORIGIN_Y}
         x2={ORIGIN_X + AXIS_LENGTH}
         y2={ORIGIN_Y}
-        stroke="var(--color-muted-on-dark)"
-        strokeWidth={1.25}
+        stroke="var(--color-ink)"
+        strokeWidth={1}
       />
       {/* Arrow head */}
       <polyline
@@ -134,22 +134,23 @@ function RotatingAxis({
           `${ORIGIN_X + AXIS_LENGTH - 8},${ORIGIN_Y + 5}`,
         ].join(" ")}
         fill="none"
-        stroke="var(--color-muted-on-dark)"
-        strokeWidth={1.25}
+        stroke="var(--color-ink)"
+        strokeWidth={1}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
 
       {/* The 30-minute episode marker. Anchored at the axis end so when the
-          axis rotates to vertical, the marker rides up with it. */}
+          axis rotates to vertical, the marker rides up with it. Filled in
+          signal red on paper. */}
       <motion.g style={{ opacity: episodeOpacity }}>
         <circle
           cx={ORIGIN_X + AXIS_LENGTH - 32}
           cy={ORIGIN_Y}
           r={4.5}
-          fill="var(--color-paper)"
+          fill="var(--color-signal)"
           stroke="var(--color-signal)"
-          strokeWidth={1.5}
+          strokeWidth={1}
         />
         {/* Counter-rotated label so it reads upright after the flip. */}
         <g
@@ -158,7 +159,7 @@ function RotatingAxis({
           <text
             x={ORIGIN_X + AXIS_LENGTH - 32}
             y={ORIGIN_Y - 18}
-            fill="var(--color-muted-on-dark)"
+            fill="var(--color-muted)"
             fontSize="11"
             letterSpacing="1.8"
             textAnchor="middle"
@@ -173,7 +174,7 @@ function RotatingAxis({
       <motion.text
         x={ORIGIN_X + AXIS_LENGTH / 2}
         y={ORIGIN_Y + 28}
-        fill="var(--color-muted-on-dark)"
+        fill="var(--color-muted)"
         fontSize="11"
         letterSpacing="2"
         textAnchor="middle"
@@ -195,7 +196,7 @@ function RotatingAxis({
           <text
             x={ORIGIN_X + AXIS_LENGTH / 2}
             y={ORIGIN_Y + 28}
-            fill="var(--color-muted-on-dark)"
+            fill="var(--color-muted)"
             fontSize="11"
             letterSpacing="2"
             textAnchor="middle"
@@ -210,7 +211,7 @@ function RotatingAxis({
 }
 
 // The origin point — the user, at the surface. Does not rotate. The axis
-// changes; the user does not.
+// changes; the user does not. Filled ink dot with a faint ring on paper.
 function OriginMarker() {
   return (
     <g>
@@ -219,19 +220,19 @@ function OriginMarker() {
         cy={ORIGIN_Y}
         r={14}
         fill="none"
-        stroke="var(--color-night-rule)"
+        stroke="var(--color-faint)"
         strokeWidth={1}
       />
       <circle
         cx={ORIGIN_X}
         cy={ORIGIN_Y}
         r={4}
-        fill="var(--color-paper)"
+        fill="var(--color-ink)"
       />
       <text
         x={ORIGIN_X - 22}
         y={ORIGIN_Y + 4}
-        fill="var(--color-muted-on-dark)"
+        fill="var(--color-muted)"
         fontSize="11"
         letterSpacing="1.8"
         textAnchor="end"
@@ -278,8 +279,8 @@ function AxisFlipStatic() {
           y1={oY}
           x2={oX + len}
           y2={oY}
-          stroke="var(--color-muted-on-dark)"
-          strokeWidth={1.25}
+          stroke="var(--color-ink)"
+          strokeWidth={1}
         />
         <polyline
           points={[
@@ -288,15 +289,15 @@ function AxisFlipStatic() {
             `${oX + len - 8},${oY + 5}`,
           ].join(" ")}
           fill="none"
-          stroke="var(--color-muted-on-dark)"
-          strokeWidth={1.25}
+          stroke="var(--color-ink)"
+          strokeWidth={1}
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <text
           x={oX + len / 2}
           y={oY + 26}
-          fill="var(--color-muted-on-dark)"
+          fill="var(--color-muted)"
           fontSize="11"
           letterSpacing="2"
           textAnchor="middle"
@@ -319,8 +320,8 @@ function AxisFlipStatic() {
           y1={oY}
           x2={oX}
           y2={oY - len}
-          stroke="var(--color-muted-on-dark)"
-          strokeWidth={1.25}
+          stroke="var(--color-ink)"
+          strokeWidth={1}
         />
         <polyline
           points={[
@@ -329,8 +330,8 @@ function AxisFlipStatic() {
             `${oX + 5},${oY - len + 8}`,
           ].join(" ")}
           fill="none"
-          stroke="var(--color-muted-on-dark)"
-          strokeWidth={1.25}
+          stroke="var(--color-ink)"
+          strokeWidth={1}
           strokeLinecap="round"
           strokeLinejoin="round"
         />
@@ -339,14 +340,14 @@ function AxisFlipStatic() {
           cx={oX}
           cy={oY - len + 32}
           r={4.5}
-          fill="var(--color-paper)"
+          fill="var(--color-signal)"
           stroke="var(--color-signal)"
-          strokeWidth={1.5}
+          strokeWidth={1}
         />
         <text
           x={oX + 12}
           y={oY - len + 36}
-          fill="var(--color-muted-on-dark)"
+          fill="var(--color-muted)"
           fontSize="11"
           letterSpacing="1.8"
           textAnchor="start"
@@ -359,7 +360,7 @@ function AxisFlipStatic() {
           <text
             x={oX + 28}
             y={oY - len / 2}
-            fill="var(--color-muted-on-dark)"
+            fill="var(--color-muted)"
             fontSize="11"
             letterSpacing="2"
             textAnchor="middle"
@@ -397,7 +398,7 @@ function StaticPanel({
           fontSize: 10,
           letterSpacing: "0.18em",
           textTransform: "uppercase",
-          color: "var(--color-muted-on-dark)",
+          color: "var(--color-muted)",
         }}
       >
         {caption}
@@ -424,14 +425,14 @@ function StaticOrigin({ oX, oY }: { oX: number; oY: number }) {
         cy={oY}
         r={12}
         fill="none"
-        stroke="var(--color-night-rule)"
+        stroke="var(--color-faint)"
         strokeWidth={1}
       />
-      <circle cx={oX} cy={oY} r={3.5} fill="var(--color-paper)" />
+      <circle cx={oX} cy={oY} r={3.5} fill="var(--color-ink)" />
       <text
         x={oX - 18}
         y={oY + 4}
-        fill="var(--color-muted-on-dark)"
+        fill="var(--color-muted)"
         fontSize="10"
         letterSpacing="1.6"
         textAnchor="end"

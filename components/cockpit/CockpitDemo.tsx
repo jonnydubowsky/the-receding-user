@@ -8,8 +8,9 @@ import { DeviationsRegion } from "./DeviationsRegion";
 import { InterveneButtons } from "./InterveneButtons";
 import { LiveLog } from "./LiveLog";
 
-// The composed cockpit. Bordered card on --color-night; the three live
-// regions only animate while the card is in view.
+// The composed cockpit. Bordered card on paper-dim — a spec-sheet surface
+// set into the surrounding paper section. The three live regions only
+// animate while the card is in view.
 export function CockpitDemo() {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement | null>(null);
@@ -64,8 +65,8 @@ export function CockpitDemo() {
         .cockpit-cell {
           padding: 1.1rem 1.2rem;
           min-width: 0;
-          border-right: 1px solid var(--color-night-rule);
-          border-bottom: 1px solid var(--color-night-rule);
+          border-right: 1px solid var(--color-faint);
+          border-bottom: 1px solid var(--color-faint);
         }
         .cockpit-cell:nth-child(2n) {
           border-right: none;
@@ -84,7 +85,7 @@ export function CockpitDemo() {
           }
           .cockpit-cell {
             border-right: none;
-            border-bottom: 1px solid var(--color-night-rule);
+            border-bottom: 1px solid var(--color-faint);
           }
           .cockpit-cell:last-child {
             border-bottom: none;
@@ -134,13 +135,15 @@ const wrapperStyle: React.CSSProperties = {
 };
 
 const cardStyle: React.CSSProperties = {
-  background: "var(--color-night)",
-  border: "1px solid var(--color-night-rule)",
+  background: "var(--color-paper-dim)",
+  border: "1px solid var(--color-faint)",
   borderRadius: 6,
+  // Light elevation — set the card off the section paper without a dark
+  // halo. Two thin layers: a 1px top inner-highlight and a soft drop.
   boxShadow:
-    "inset 0 1px 0 rgba(255,255,255,0.03), 0 24px 60px -28px rgba(10, 13, 18, 0.45)",
+    "inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 12px 32px -20px rgba(15, 20, 25, 0.18)",
   padding: 0,
-  color: "var(--color-paper)",
+  color: "var(--color-ink)",
   overflow: "hidden",
 };
 
@@ -152,7 +155,7 @@ const headerStyle: React.CSSProperties = {
   padding: "0.75rem 1.1rem",
   fontFamily: "var(--font-mono)",
   fontSize: 12.5,
-  color: "var(--color-muted-on-dark)",
+  color: "var(--color-muted)",
   letterSpacing: "0.02em",
 };
 
@@ -161,7 +164,7 @@ const headerLabelStyle: React.CSSProperties = {
 };
 
 const dotSepStyle: React.CSSProperties = {
-  opacity: 0.5,
+  opacity: 0.55,
 };
 
 const spacerStyle: React.CSSProperties = {
@@ -174,8 +177,7 @@ const statusStyle: React.CSSProperties = {
   gap: 6,
   fontFamily: "var(--font-mono)",
   fontSize: 12,
-  color: "var(--color-paper)",
-  opacity: 0.85,
+  color: "var(--color-ink)",
 };
 
 const statusDotStyle: React.CSSProperties = {
@@ -184,12 +186,12 @@ const statusDotStyle: React.CSSProperties = {
   height: 6,
   borderRadius: "50%",
   background: "var(--color-signal)",
-  boxShadow: "0 0 0 2px rgba(201, 48, 44, 0.18)",
+  boxShadow: "0 0 0 2px rgba(201, 48, 44, 0.16)",
 };
 
 const hairlineStyle: React.CSSProperties = {
   height: 1,
-  background: "var(--color-night-rule)",
+  background: "var(--color-faint)",
   width: "100%",
 };
 

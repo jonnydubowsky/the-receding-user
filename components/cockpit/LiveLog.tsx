@@ -62,19 +62,25 @@ export function LiveLog({ active }: LiveLogProps) {
         aria-label="Live agent action log"
         style={listStyle}
       >
-        {lines.map((line, i) => (
-          <li
-            key={`${line}-${i}-${cursorRef.current}`}
-            style={{
-              ...lineStyle,
-              // Older lines fade as they approach the bottom.
-              opacity: 1 - (i / MAX_LINES) * 0.55,
-            }}
-          >
-            <span style={chevronStyle}>&gt;</span>
-            <span style={textStyle}>{line}</span>
-          </li>
-        ))}
+        {lines.map((line, i) => {
+          // Older lines fade toward muted as they approach the bottom of the
+          // stack. On paper, that's an opacity ramp from ink (top) down — so
+          // the most recent line reads at full ink and the oldest is muted.
+          const t = i / MAX_LINES;
+          const opacity = 1 - t * 0.65;
+          return (
+            <li
+              key={`${line}-${i}-${cursorRef.current}`}
+              style={{
+                ...lineStyle,
+                opacity,
+              }}
+            >
+              <span style={chevronStyle}>&gt;</span>
+              <span style={textStyle}>{line}</span>
+            </li>
+          );
+        })}
       </ol>
     </div>
   );
@@ -96,14 +102,14 @@ const lineStyle: React.CSSProperties = {
   fontFamily: "var(--font-mono)",
   fontSize: 12,
   lineHeight: 1.6,
-  color: "var(--color-paper)",
+  color: "var(--color-ink)",
   whiteSpace: "nowrap",
   overflow: "hidden",
   textOverflow: "ellipsis",
 };
 
 const chevronStyle: React.CSSProperties = {
-  color: "var(--color-muted-on-dark)",
+  color: "var(--color-muted)",
   flexShrink: 0,
 };
 

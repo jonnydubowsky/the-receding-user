@@ -6,22 +6,17 @@ type InlineLinkProps = {
   href: string;
   children: React.ReactNode;
   external?: boolean;
-  tone?: "ink" | "paper";
 };
 
 // Subdued inline citation link: no bold, slightly darker than body,
-// dotted underline on hover only (per §5 of the handoff brief).
+// dotted underline on hover only (per §5 of the handoff brief). The whole
+// essay sits on paper now, so there's no light-on-dark variant.
 export function InlineLink({
   href,
   children,
   external = true,
-  tone = "ink",
 }: InlineLinkProps) {
   const [hover, setHover] = useState(false);
-  const baseColor =
-    tone === "paper" ? "var(--color-paper)" : "var(--color-ink)";
-  const decoColor =
-    tone === "paper" ? "var(--color-muted-on-dark)" : "var(--color-muted)";
   return (
     <a
       href={href}
@@ -32,10 +27,10 @@ export function InlineLink({
       onFocus={() => setHover(true)}
       onBlur={() => setHover(false)}
       style={{
-        color: baseColor,
+        color: "var(--color-ink)",
         textDecoration: hover ? "underline dotted" : "underline",
         textUnderlineOffset: "0.22em",
-        textDecorationColor: decoColor,
+        textDecorationColor: "var(--color-muted)",
         textDecorationThickness: "1px",
         fontWeight: "inherit",
         fontStyle: "inherit",

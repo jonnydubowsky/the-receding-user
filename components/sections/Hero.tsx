@@ -23,7 +23,7 @@ export function Hero() {
   });
 
   return (
-    <Section id="s00" tone="night">
+    <Section id="s00" tone="paper">
       <div
         style={{
           minHeight: "calc(100vh - var(--space-section) * 2)",
@@ -34,7 +34,7 @@ export function Hero() {
         }}
       >
         <motion.div {...fadeUp(0.2)}>
-          <Eyebrow tone="paper">The Receding User</Eyebrow>
+          <Eyebrow>The Receding User</Eyebrow>
         </motion.div>
 
         <h1
@@ -45,7 +45,7 @@ export function Hero() {
             lineHeight: 1.02,
             letterSpacing: "-0.02em",
             margin: 0,
-            color: "var(--color-paper)",
+            color: "var(--color-ink)",
           }}
         >
           <motion.span {...fadeUp(0.2)} style={{ display: "block" }}>
@@ -74,7 +74,7 @@ export function Hero() {
                 width: "0.06em",
                 height: "0.85em",
                 marginLeft: "0.12em",
-                background: "var(--color-paper)",
+                background: "var(--color-ink)",
                 verticalAlign: "baseline",
                 transform: "translateY(0.05em)",
               }}
@@ -113,7 +113,7 @@ export function Hero() {
               fontFamily: "var(--font-serif)",
               fontSize: "var(--text-base)",
               lineHeight: 1.55,
-              color: "var(--color-muted-on-dark)",
+              color: "var(--color-muted)",
               maxWidth: "44ch",
               margin: 0,
             }}
@@ -138,8 +138,8 @@ export function Hero() {
               fontFamily: "var(--font-serif)",
               fontSize: "var(--text-xl)",
               lineHeight: 1,
-              color: "var(--color-paper)",
-              opacity: 0.7,
+              color: "var(--color-muted)",
+              opacity: 0.85,
               display: "inline-block",
               width: "1em",
             }}

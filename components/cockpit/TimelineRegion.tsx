@@ -83,7 +83,6 @@ const containerStyle: React.CSSProperties = {
 const barStyle: React.CSSProperties = {
   flex: 1,
   minHeight: 4,
-  background: "var(--color-paper)",
-  opacity: 0.78,
+  background: "var(--color-ink)",
   borderRadius: 1,
 };

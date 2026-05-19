@@ -30,10 +30,17 @@ export function StateRegion({ active }: StateRegionProps) {
     return () => clearInterval(id);
   }, [active, reduce]);
 
+  // Spelling out the region contents in aria-label so a screen reader reads
+  // "State region: 14 files modified, 3 PRs drafted, 1 deviation flagged" —
+  // not just three integers. aria-label takes precedence over inner text on
+  // an aria-labelled region, so this is also a clean way to keep the live
+  // glyph dots out of the spoken output.
   return (
-    <div>
+    <section
+      aria-label={`State region. ${files} files modified. 3 PRs drafted. 1 deviation flagged.`}
+    >
       <RegionLabel>State</RegionLabel>
-      <ul style={listStyle}>
+      <ul style={listStyle} aria-hidden>
         <StateRow glyphs={3}>
           <span style={countStyle}>{files}</span> files modified
         </StateRow>
@@ -44,7 +51,7 @@ export function StateRegion({ active }: StateRegionProps) {
           <span style={countStyle}>1</span> deviation flagged
         </StateRow>
       </ul>
-    </div>
+    </section>
   );
 }
 
@@ -61,7 +68,7 @@ function StateRow({ glyphs, children }: StateRowProps) {
           <span key={i} style={dotStyle} />
         ))}
       </span>
-      <span style={{ ...regionBodyStyle, color: "var(--color-paper)" }}>
+      <span style={{ ...regionBodyStyle, color: "var(--color-ink)" }}>
         {children}
       </span>
     </li>
@@ -96,8 +103,7 @@ const dotStyle: React.CSSProperties = {
   width: 6,
   height: 6,
   borderRadius: "50%",
-  background: "var(--color-paper)",
-  opacity: 0.85,
+  background: "var(--color-ink)",
 };
 
 const countStyle: React.CSSProperties = {

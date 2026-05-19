@@ -30,10 +30,10 @@ export function Coda() {
   });
 
   return (
-    <Section id="s08" tone="night">
+    <Section id="s08" tone="paper">
       <div ref={ref}>
         <motion.div {...fade(0)}>
-          <Eyebrow tone="paper">08 &middot; Coda</Eyebrow>
+          <Eyebrow>08 &middot; Coda</Eyebrow>
         </motion.div>
 
         <motion.h2
@@ -46,15 +46,13 @@ export function Coda() {
             lineHeight: 1.15,
             letterSpacing: "-0.01em",
             margin: "1.25rem 0 var(--space-block) 0",
-            color: "var(--color-paper)",
+            color: "var(--color-ink)",
             maxWidth: "22ch",
           }}
         >
           Sixty years ago,{" "}
-          <InlineLink href={SUTHERLAND_URL} tone="paper">
-            Sutherland
-          </InlineLink>{" "}
-          made the drawing answer back.
+          <InlineLink href={SUTHERLAND_URL}>Sutherland</InlineLink> made the
+          drawing answer back.
         </motion.h2>
 
         <motion.div {...fade(0.15)}>
@@ -65,7 +63,7 @@ export function Coda() {
               lineHeight: 1.7,
               maxWidth: "60ch",
               margin: "0 0 1.2em 0",
-              color: "var(--color-paper)",
+              color: "var(--color-ink)",
             }}
           >
             The next sixty are about what the system shows us when we return
@@ -78,7 +76,7 @@ export function Coda() {
               lineHeight: 1.7,
               maxWidth: "60ch",
               margin: "0 0 1.2em 0",
-              color: "var(--color-paper)",
+              color: "var(--color-ink)",
             }}
           >
             That is the interface design problem the next decade will answer.
@@ -102,7 +100,7 @@ export function Coda() {
           style={{
             border: "none",
             height: "1px",
-            background: "var(--color-night-rule)",
+            background: "var(--color-faint)",
             transformOrigin: "left center",
             margin: "var(--space-block) 0",
             maxWidth: "560px",
@@ -124,13 +122,13 @@ export function Coda() {
               lineHeight: 1.7,
               maxWidth: "60ch",
               margin: 0,
-              color: "var(--color-paper)",
+              color: "var(--color-ink)",
             }}
           >
             Written by Jonny Dubowsky. Synthesized from{" "}
             <em>The Receding User: Designing for Absence</em> by Saleh,
             Interface Studies (2026).{" "}
-            <InlineLink href={SOURCE_VIDEO_URL} tone="paper">
+            <InlineLink href={SOURCE_VIDEO_URL}>
               &rarr; watch the original
             </InlineLink>
           </p>
@@ -143,7 +141,7 @@ export function Coda() {
               lineHeight: 1.7,
               maxWidth: "60ch",
               margin: 0,
-              color: "var(--color-muted-on-dark)",
+              color: "var(--color-muted)",
             }}
           >
             This site is itself an argument about interface design. If it
@@ -159,7 +157,7 @@ export function Coda() {
             fontFamily: "var(--font-sans)",
             fontSize: "var(--text-sm)",
             letterSpacing: "0.02em",
-            color: "var(--color-muted-on-dark)",
+            color: "var(--color-muted)",
             display: "flex",
             flexWrap: "wrap",
             alignItems: "center",
@@ -217,7 +215,7 @@ function CodaLink({
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
       style={{
-        color: "var(--color-paper)",
+        color: "var(--color-ink)",
         textDecoration: "none",
         whiteSpace: "nowrap",
       }}

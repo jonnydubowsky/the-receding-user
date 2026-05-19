@@ -11,7 +11,7 @@ const bodyStyle: React.CSSProperties = {
   lineHeight: 1.7,
   maxWidth: "60ch",
   margin: "0 0 1.2em 0",
-  color: "var(--color-paper)",
+  color: "var(--color-ink)",
 };
 
 const emphasizedLineStyle: React.CSSProperties = {
@@ -21,7 +21,7 @@ const emphasizedLineStyle: React.CSSProperties = {
   lineHeight: 1.5,
   margin: "var(--space-block) 0",
   maxWidth: "44ch",
-  color: "var(--color-paper)",
+  color: "var(--color-ink)",
 };
 
 const pullquoteStyle: React.CSSProperties = {
@@ -29,7 +29,7 @@ const pullquoteStyle: React.CSSProperties = {
   fontStyle: "italic",
   fontSize: "var(--text-2xl)",
   lineHeight: 1.3,
-  color: "var(--color-paper)",
+  color: "var(--color-ink)",
   borderLeft: "1px solid var(--color-signal)",
   paddingLeft: "1.5rem",
   margin: "var(--space-block) 0 0 0",
@@ -44,9 +44,9 @@ export function Break() {
   const sectionRef = useRef<HTMLDivElement | null>(null);
 
   return (
-    <Section id="s02" tone="night">
+    <Section id="s02" tone="paper">
       <div ref={sectionRef}>
-      <Eyebrow tone="paper">02 &middot; The Break</Eyebrow>
+      <Eyebrow>02 &middot; The Break</Eyebrow>
 
       <h2 className="break-headline">
         <span className="break-headline-long">
@@ -94,7 +94,7 @@ export function Break() {
           letter-spacing: -0.01em;
           margin: 1rem 0 var(--space-block) 0;
           max-width: 22ch;
-          color: var(--color-paper);
+          color: var(--color-ink);
         }
         .break-headline em {
           font-style: italic;

@@ -37,9 +37,11 @@ function CockpitButton({ label }: CockpitButtonProps) {
         fontFamily: "var(--font-mono)",
         fontSize: 12,
         letterSpacing: "0.04em",
-        color: "var(--color-paper)",
-        background: hover ? "var(--color-night-rule)" : "transparent",
-        border: "1px solid var(--color-night-rule)",
+        color: "var(--color-ink)",
+        // Hover lifts the button toward paper (lighter than the card's
+        // paper-dim surface) — the standard "control on a spec sheet" hover.
+        background: hover ? "var(--color-paper)" : "transparent",
+        border: "1px solid var(--color-rule)",
         borderRadius: 2,
         padding: "0.4rem 0.85rem",
         cursor: "default",

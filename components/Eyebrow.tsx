@@ -1,9 +1,10 @@
 type EyebrowProps = {
   children: React.ReactNode;
-  tone?: "ink" | "paper";
 };
 
-export function Eyebrow({ children, tone = "ink" }: EyebrowProps) {
+// Mono caps eyebrow set in muted ink. The essay sits on paper end-to-end,
+// so there's a single tone.
+export function Eyebrow({ children }: EyebrowProps) {
   return (
     <span
       style={{
@@ -12,10 +13,7 @@ export function Eyebrow({ children, tone = "ink" }: EyebrowProps) {
         fontWeight: 500,
         letterSpacing: "0.12em",
         textTransform: "uppercase",
-        color:
-          tone === "paper"
-            ? "var(--color-muted-on-dark)"
-            : "var(--color-muted)",
+        color: "var(--color-muted)",
         display: "block",
       }}
     >

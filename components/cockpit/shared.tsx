@@ -7,7 +7,7 @@ export const regionLabelStyle: React.CSSProperties = {
   fontSize: 10,
   letterSpacing: "0.2em",
   textTransform: "uppercase",
-  color: "var(--color-muted-on-dark)",
+  color: "var(--color-muted)",
   display: "block",
   marginBottom: "0.85rem",
 };
@@ -22,6 +22,19 @@ type RegionLabelProps = {
   children: React.ReactNode;
 };
 
+// Region labels render as <h3>s so each cockpit cell has a real heading in
+// the document outline. The visual style stays a mono caps eyebrow.
 export function RegionLabel({ children }: RegionLabelProps) {
-  return <span style={regionLabelStyle}>{String(children).toUpperCase()}</span>;
+  return (
+    <h3
+      style={{
+        ...regionLabelStyle,
+        margin: 0,
+        marginBottom: "0.85rem",
+        fontWeight: 500,
+      }}
+    >
+      {String(children).toUpperCase()}
+    </h3>
+  );
 }
