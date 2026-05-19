@@ -33,10 +33,14 @@ export function Hero() {
           gap: "clamp(1.5rem, 3vw, 2.5rem)",
         }}
       >
-        <motion.div {...fadeUp(0.2)}>
+        <motion.div {...fadeUp(0.1)}>
           <Eyebrow>The Receding User</Eyebrow>
         </motion.div>
 
+        {/* The h1 paints immediately (no opacity gate) so it qualifies as a
+            fast LCP candidate. The original staggered reveal was costing
+            ~1.0s of LCP budget — visually nice, but it broke the perf
+            target. The cursor blink keeps the "still being typed" feel. */}
         <h1
           style={{
             fontFamily: "var(--font-serif)",
@@ -48,17 +52,12 @@ export function Hero() {
             color: "var(--color-ink)",
           }}
         >
-          <motion.span {...fadeUp(0.2)} style={{ display: "block" }}>
-            The user has
-          </motion.span>
-          <motion.span
-            {...fadeUp(1.0)}
-            style={{ display: "block", fontStyle: "italic" }}
-          >
+          <span style={{ display: "block" }}>The user has</span>
+          <span style={{ display: "block", fontStyle: "italic" }}>
             left the room.
             <motion.span
               aria-hidden
-              initial={reduce ? { opacity: 0 } : { opacity: 0 }}
+              initial={{ opacity: 0 }}
               animate={
                 reduce
                   ? { opacity: 0 }
@@ -67,7 +66,7 @@ export function Hero() {
               transition={
                 reduce
                   ? { duration: 0 }
-                  : { delay: 1.55, duration: 0.9, times: [0, 0.15, 0.7, 1] }
+                  : { delay: 0.6, duration: 0.9, times: [0, 0.15, 0.7, 1] }
               }
               style={{
                 display: "inline-block",
@@ -79,11 +78,10 @@ export function Hero() {
                 transform: "translateY(0.05em)",
               }}
             />
-          </motion.span>
+          </span>
         </h1>
 
-        <motion.h2
-          {...fadeUp(1.4)}
+        <h2
           style={{
             fontFamily: "var(--font-serif)",
             fontStyle: "italic",
@@ -97,10 +95,13 @@ export function Hero() {
           }}
         >
           The interface still has work to do.
-        </motion.h2>
+        </h2>
 
-        <motion.div
-          {...fadeUp(2.2)}
+        {/* Paint the deck blurb immediately as well — it's the second-largest
+            element on the hero and was being picked as the LCP candidate
+            when gated by framer-motion's enter animation. Only the chevron
+            keeps its loop animation. */}
+        <div
           style={{
             display: "flex",
             flexDirection: "column",
@@ -146,7 +147,7 @@ export function Hero() {
           >
             &#x2193;
           </motion.span>
-        </motion.div>
+        </div>
       </div>
     </Section>
   );

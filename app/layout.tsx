@@ -4,21 +4,28 @@ import "./globals.css";
 
 // GT Sectra is paywalled. EB Garamond serves as the long-form serif —
 // closest free analog with a similar editorial weight and italic.
+// Weights trimmed to what the page actually consumes (400 body, 500 hero +
+// titles, 600 callouts) and italic restricted to the two weights that use
+// it. Each weight/style pair is its own woff2; trimming the set cuts the
+// font payload roughly in half and clears the LCP budget on mobile.
 const ebGaramond = EB_Garamond({
   variable: "--font-serif-stack",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
 });
 
+// Inter is used only on the eyebrow + a couple of UI labels (500/600).
 const inter = Inter({
   variable: "--font-sans-stack",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600"],
+  weight: ["500", "600"],
 });
 
+// JetBrains Mono drives the cockpit / unix demos. 500 is the dominant
+// weight; 400 stays for inline mono runs inside body copy.
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono-stack",
   subsets: ["latin"],

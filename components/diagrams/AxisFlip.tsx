@@ -73,11 +73,10 @@ export function AxisFlip({ sectionRef }: AxisFlipProps) {
     >
       <svg
         viewBox={`0 0 ${SVG_W} ${SVG_H}`}
-        width="100%"
-        height="auto"
         role="img"
         aria-label="A diagram in which a horizontal axis labelled spatial distance rotates ninety degrees to vertical and relabels itself temporal distance. The user-at-surface marker remains at the origin."
-        style={{ display: "block" }}
+        preserveAspectRatio="xMidYMid meet"
+        style={{ display: "block", width: "100%" }}
       >
         <RotatingAxis
           rotate={rotate}
@@ -405,11 +404,10 @@ function StaticPanel({
       </span>
       <svg
         viewBox={`0 0 ${panelW} ${panelH}`}
-        width="100%"
-        height="auto"
         role="img"
         aria-label={ariaLabel}
-        style={{ display: "block" }}
+        preserveAspectRatio="xMidYMid meet"
+        style={{ display: "block", width: "100%" }}
       >
         {children}
       </svg>

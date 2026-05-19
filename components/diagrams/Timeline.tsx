@@ -160,10 +160,9 @@ function TimelineSVG({ tickRefs, barRef, staticEnd }: TimelineSVGProps) {
   return (
     <svg
       viewBox={`0 0 ${SVG_W} ${SVG_H}`}
-      width="100%"
-      height="auto"
       role="img"
       aria-label="Timeline 1963 to 2022. A horizontal bar labelled distance between intent and consequence compresses from roughly eighty percent of timeline width to five percent across the six decades."
+      preserveAspectRatio="xMidYMid meet"
       style={{
         display: "block",
         width: "100%",
