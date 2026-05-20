@@ -58,12 +58,14 @@ export function Arc() {
       </p>
 
       <p style={bodyStyle}>
-        Together, they did something computing had not done before. The
-        person and the thing they were working on could be in the same
-        place, at the same moment. You moved your hand and the work moved
-        with you. You drew a line and the line stayed. The screen had
-        become a place where work happened, instead of a window onto a
-        machine doing the work somewhere else.
+        Together, they established something computing had not contained
+        before: the user and the digital object could share a surface, in
+        real time, in the same act. The <em>surface</em> was the screen
+        &mdash; the place where both the person and the work were visible
+        at once. The <em>act</em> was the motion itself &mdash; a hand
+        drawing a line, a mouse moving a window &mdash; beginning in the
+        user&apos;s intent and ending in the work, with no pause in
+        between.
       </p>
 
       <Pullquote>Co-presence became what an interface was for.</Pullquote>
