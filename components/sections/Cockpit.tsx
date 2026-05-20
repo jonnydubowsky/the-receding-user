@@ -58,8 +58,18 @@ export function Cockpit() {
       </p>
 
       <p style={bodyStyle}>
-        When the user is absent during the action, what they need on their
-        return is information software.
+        <span
+          style={{
+            backgroundImage:
+              "linear-gradient(180deg, transparent 8%, #FFE773 8%, #FFE773 92%, transparent 92%)",
+            boxDecorationBreak: "clone",
+            WebkitBoxDecorationBreak: "clone",
+            padding: "0 0.08em",
+          }}
+        >
+          When the user is absent during the action, what they need on their
+          return is information software.
+        </span>
       </p>
     </Section>
   );

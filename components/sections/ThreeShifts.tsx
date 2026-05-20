@@ -96,10 +96,10 @@ export function ThreeShifts() {
           margin: 0,
         }}
       >
-        Each shift on its own is manageable. Together they redefine the
-        relationship between the person and the machine &mdash; and the
-        interfaces we use today are mostly addressing one shift at a time,
-        not all three.
+        Each one is something you can handle on its own. The three together
+        is what&apos;s actually changing the shape of working with a machine.
+        And most of the interfaces we have today are still working on one of
+        them at a time. Usually input.
       </p>
     </Section>
   );

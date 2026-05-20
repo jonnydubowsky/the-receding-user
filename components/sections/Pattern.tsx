@@ -46,9 +46,10 @@ export function Pattern() {
       <Pullquote>You cannot review one hundred things.</Pullquote>
 
       <p style={bodyStyle}>
-        Review / confirm / undo can absorb a few generations of session. It
-        cannot absorb sustained autonomy. And the interface required for
-        that is not yet settled.
+        Review / confirm / undo gets you through a couple rounds of agent
+        work. Once the agent has been off doing things for half an hour, you
+        need something else. That something else hasn&apos;t really been
+        figured out yet.
       </p>
     </Section>
   );
